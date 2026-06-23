@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roma — Global Banking at Internet Speed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==============================================
+   PALETTE — Dark Navy + Teal + Gold
+   BG:    #060d1a  (near-black navy)
+   Teal:  #00d4b4  (electric teal)
+   Gold:  #f59e0b  (amber gold)
+   Grad:  teal → gold
+   ============================================== */
+:root{
+  --bg:       #060d1a;
+  --surface:  #0a1628;
+  --surface2: #0d1e35;
+  --card:     #0b1a2e;
+  --teal:     #00d4b4;
+  --teal-dim: #00b49a;
+  --teal-bright:#00ffe0;
+  --gold:     #f59e0b;
+  --gold-dim: #d97706;
+  --gold-lt:  #fcd34d;
+  --ink:      #ffffff;
+  --ink-soft: rgba(255,255,255,.58);
+  --muted:    rgba(255,255,255,.32);
+  --line:     rgba(0,212,180,.14);
+  --line2:    rgba(255,255,255,.07);
+  --maxw:     1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Manrope",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+.dis{font-family:"Outfit",sans-serif!important;font-weight:800}
+.mono{font-family:"JetBrains Mono",monospace}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 48px}
+
+/* ── Teal → Gold gradient text ── */
+.grad{
+  background:linear-gradient(90deg,var(--teal-bright) 0%,var(--teal) 55%,var(--gold-lt) 82%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 12px rgba(0,212,180,.3)) drop-shadow(0 0 18px rgba(245,158,11,.2))
+}
+
+/* Pill badge */
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--teal-bright);border:1px solid rgba(0,212,180,.45);background:rgba(0,212,180,.08);
+  text-shadow:0 0 8px rgba(0,212,180,.5);box-shadow:0 0 12px rgba(0,212,180,.07)}
+.pill.on-dark{color:var(--gold-lt);border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.08);text-shadow:0 0 8px rgba(245,158,11,.4)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 26px;border-radius:10px;
+  font-family:"Manrope",sans-serif;font-weight:600;font-size:15px;cursor:pointer;transition:.2s;border:1px solid transparent;white-space:nowrap}
+.btn-primary{
+  background:linear-gradient(105deg,var(--teal) 0%,var(--teal-dim) 45%,var(--gold-lt) 78%,var(--gold) 100%);
+  color:#060d1a;font-weight:700;
+  box-shadow:0 8px 28px rgba(0,212,180,.2),0 8px 28px rgba(245,158,11,.18)
+}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 14px 40px rgba(245,158,11,.32)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-lt);transform:translateY(-2px)}
+.btn-cta{background:linear-gradient(105deg,var(--teal) 0%,var(--teal-dim) 45%,var(--gold) 100%);color:#fff;font-weight:700;height:44px;padding:0 22px;border-radius:8px;gap:6px}
+.btn-cta:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-signin{background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--ink);height:44px;padding:0 20px;border-radius:8px}
+.btn-signin:hover{border-color:var(--gold);color:var(--gold-lt)}
+.btn-link{height:auto;padding:0;border:none;color:var(--teal);gap:6px;font-weight:600;display:inline-flex;align-items:center}
+.btn-link svg{transition:.2s}.btn-link:hover svg{transform:translateX(4px)}
+
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.glass{background:rgba(10,22,42,.75);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(12px)}
+
+/* ====== NAV ====== */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(6,13,26,.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.07)
+}
+.nav-in{max-width:var(--maxw);margin:0 auto;height:74px;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;flex:none;text-decoration:none}
+.brand-logo{display:inline-block;height:22px;line-height:0;color:var(--gold-lt);filter:drop-shadow(0 0 8px rgba(245,158,11,.45))}
+.brand-logo svg{height:100%;width:auto;display:block;fill:currentColor}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
+.nav-links a{color:var(--ink-soft);transition:.15s;display:inline-flex;align-items:center;gap:5px}
+.nav-links a:hover{color:var(--ink)}
+.nav-sol{background:none;border:none;cursor:pointer;font-family:"Manrope",sans-serif;font-weight:500;font-size:15px;color:var(--ink-soft);transition:.15s;display:inline-flex;align-items:center;gap:5px;padding:0}
+.nav-sol:hover{color:var(--ink)}
+.nav-sol svg{transition:.25s}.nav-sol:hover svg{transform:rotate(180deg)}
+.nav-right{display:flex;align-items:center;gap:10px;flex:none}
+.btn-nav-ghost{display:inline-flex;align-items:center;height:42px;padding:0 18px;border:1px solid rgba(255,255,255,.15);border-radius:10px;font-family:"Manrope",sans-serif;font-weight:600;font-size:14px;color:var(--ink-soft);transition:.18s;background:transparent}
+.btn-nav-ghost:hover{border-color:var(--gold);color:var(--gold-lt)}
+.btn-nav-primary{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:10px;font-family:"Manrope",sans-serif;font-weight:700;font-size:14px;background:linear-gradient(105deg,var(--teal) 0%,var(--teal-dim) 45%,var(--gold) 100%);color:#fff;transition:.18s;border:none;cursor:pointer}
+.btn-nav-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(245,158,11,.3);filter:brightness(1.06)}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ====== HERO ====== */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:120px 48px 0;overflow:hidden;
+  background:
+    radial-gradient(ellipse 1100px 700px at 50% 20%,rgba(0,212,180,.18),transparent 60%),
+    radial-gradient(ellipse 700px 500px at 75% 65%,rgba(245,158,11,.06),transparent 65%),
+    radial-gradient(ellipse 400px 300px at 15% 75%,rgba(0,212,180,.07),transparent 60%),
+    var(--bg)
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,212,180,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,158,11,.04) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 30%,transparent 75%)
+}
+.hero-text{text-align:center;position:relative;z-index:4;max-width:900px}
+.hero h1{font-size:clamp(52px,7vw,96px);line-height:.96;letter-spacing:-.04em;margin-bottom:22px;color:#fff}
+.hero-sub{font-size:19px;color:var(--ink-soft);max-width:520px;margin:0 auto 32px;line-height:1.55}
+.hero-actions{display:flex;gap:14px;justify-content:center;margin-bottom:0}
+
+/* Orb stage */
+.globe-stage{position:relative;z-index:3;width:100%;max-width:860px;margin-top:-10px;display:flex;align-items:center;justify-content:center}
+.orb-wrap{position:relative;width:min(320px,38vw);aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex:none}
+.orb{
+  width:100%;aspect-ratio:1;border-radius:50%;
+  /* Teal → Gold sphere */
+  background:radial-gradient(circle at 32% 28%,
+    #ffffff 0%,
+    #a5f3e8 5%,
+    #2dd4bf 16%,
+    #00c4a8 30%,
+    #00a896 48%,
+    #c8901a 68%,
+    #8b5e0a 86%,
+    #4a3000 100%
+  );
+  box-shadow:
+    inset -36px -40px 80px rgba(0,0,0,.55),
+    inset 28px 28px 52px rgba(255,255,255,.22),
+    0 0 0 1px rgba(0,212,180,.38),
+    0 0 65px rgba(0,212,180,.9),
+    0 0 140px rgba(0,212,180,.45),
+    0 0 260px rgba(245,158,11,.2);
+  animation:orb-float 5s ease-in-out infinite;z-index:2;position:relative
+}
+@keyframes orb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.orb-rings{position:absolute;inset:0;z-index:1;pointer-events:none}
+.orb-ring{position:absolute;inset:-22%;border-radius:50%;border:1px solid;transform:rotateX(72deg) rotateZ(var(--rz,0deg))}
+.orb-ring:nth-child(1){--rz:0deg;border-color:rgba(0,212,180,.35)}
+.orb-ring:nth-child(2){--rz:60deg;inset:-38%;border-color:rgba(245,158,11,.18)}
+.orb-ring:nth-child(3){--rz:-40deg;inset:-12%;border-color:rgba(0,212,180,.22)}
+.orb-dot{
+  position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+  background:radial-gradient(circle,#ffffff 0%,var(--teal) 55%,transparent 100%);
+  box-shadow:0 0 14px 5px rgba(0,212,180,.9);
+  animation:orb-dot-spin 4s linear infinite;transform-origin:0 0
+}
+.orb-dot-2{
+  position:absolute;top:50%;left:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
+  background:radial-gradient(circle,#fff8e0 0%,var(--gold) 55%,transparent 100%);
+  box-shadow:0 0 12px 4px rgba(245,158,11,.85);
+  animation:orb-dot-spin-2 6.5s linear infinite;transform-origin:0 0
+}
+@keyframes orb-dot-spin{
+  from{transform:rotate(0deg) translateX(calc(min(320px,38vw)*.61)) rotate(0deg)}
+  to{transform:rotate(360deg) translateX(calc(min(320px,38vw)*.61)) rotate(-360deg)}
+}
+@keyframes orb-dot-spin-2{
+  from{transform:rotate(90deg) translateX(calc(min(320px,38vw)*.75)) rotate(-90deg)}
+  to{transform:rotate(450deg) translateX(calc(min(320px,38vw)*.75)) rotate(-450deg)}
+}
+.orb-halo{
+  position:absolute;inset:-35%;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,180,.32) 0%,rgba(0,212,180,.14) 44%,rgba(245,158,11,.08) 65%,transparent 80%);
+  z-index:0;animation:orb-float 5s ease-in-out infinite;filter:blur(3px)
+}
+
+/* Floating bubbles */
+.bubble{
+  position:absolute;z-index:10;padding:16px 20px;border-radius:16px;
+  background:rgba(10,22,42,.88);
+  border:1px solid rgba(245,158,11,.22);
+  backdrop-filter:blur(16px);
+  box-shadow:0 8px 32px rgba(0,0,0,.4),0 0 24px rgba(245,158,11,.06) inset;
+  min-width:180px;animation:bfloat 4s ease-in-out infinite
+}
+.bubble.left{left:0;top:38%;animation-delay:.6s;border-color:rgba(0,212,180,.22)}
+.bubble.right{right:0;top:42%}
+@keyframes bfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.bubble .blabel{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt);display:block;margin-bottom:5px}
+.bubble strong{font-family:"Outfit",sans-serif;font-size:28px;font-weight:700;display:block;line-height:1;
+  background:linear-gradient(90deg,var(--teal-bright) 0%,var(--teal) 45%,var(--gold-lt) 75%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.bubble em{font-style:normal;font-size:11px;color:rgba(255,255,255,.45);display:block;margin-top:5px}
+.bubble .bar-chart{display:flex;align-items:flex-end;gap:3px;margin-top:10px;height:22px}
+.bubble .bar-chart span{width:5px;border-radius:2px 2px 0 0;background:linear-gradient(to top,var(--gold-dim),var(--teal));opacity:.75}
+.bubble .sparkline{margin-top:10px;height:24px}
+
+/* Chips row */
+.hero-chips{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;z-index:10;
+  background:rgba(10,22,42,.82);
+  border:1px solid rgba(245,158,11,.2);
+  border-radius:999px;padding:10px 24px;backdrop-filter:blur(12px);white-space:nowrap
+}
+.hero-chips span{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft);font-weight:500;padding:0 18px}
+.hero-chips span:not(:last-child){border-right:1px solid rgba(255,255,255,.1)}
+.hero-chips span::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dim) 50%,var(--gold) 100%);
+  box-shadow:0 0 6px rgba(0,212,180,.5)}
+
+/* ====== TRUSTED ====== */
+.trusted{padding:36px 0;border-top:1px solid rgba(245,158,11,.12);border-bottom:1px solid rgba(245,158,11,.12);background:var(--surface);margin-top:0}
+.trusted-in{display:flex;align-items:center;gap:48px;flex-wrap:wrap}
+.t-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.4;max-width:140px;flex:none}
+.logo-strip{display:flex;align-items:center;gap:40px;flex:1;flex-wrap:wrap}
+.inst-logo{font-family:"Outfit",sans-serif;font-weight:700;font-size:18px;color:rgba(255,255,255,.22);transition:.2s;cursor:default;white-space:nowrap}
+.inst-logo:hover{color:var(--gold-lt)}
+
+/* ====== SECTION HEADS ====== */
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;padding:100px 0 52px}
+.sec-head h2{font-size:clamp(34px,4.2vw,56px);line-height:1.02;letter-spacing:-.03em;margin-top:16px}
+.sec-head-r p{font-size:18px;color:var(--ink-soft);margin-bottom:24px;max-width:360px}
+.sh-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.center-head{text-align:center;max-width:720px;margin:0 auto 52px}
+.center-head h2{font-size:clamp(32px,4.2vw,56px);line-height:1.04;letter-spacing:-.03em;margin:16px 0 14px}
+.center-head p{font-size:18px;color:var(--ink-soft)}
+
+/* ====== STATS ====== */
+.global{padding-bottom:60px}
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.stat{border-radius:20px;padding:32px;border:1px solid rgba(255,255,255,.07);background:var(--surface);display:flex;flex-direction:column;transition:.25s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.4),0 0 0 1px rgba(245,158,11,.25)}
+.stat.dark{background:linear-gradient(150deg,#1a1200,#0d0a00);border-color:rgba(245,158,11,.25);box-shadow:0 0 40px rgba(245,158,11,.05) inset}
+.stat-num{
+  font-family:"Outfit",sans-serif;font-size:clamp(50px,5vw,72px);line-height:1;margin-bottom:auto;font-weight:800;
+  background:linear-gradient(110deg,var(--teal-bright) 0%,var(--teal) 55%,var(--gold-lt) 80%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 20px rgba(0,212,180,.6)) drop-shadow(0 0 14px rgba(245,158,11,.15))
+}
+.stat h3{font-size:19px;font-weight:700;margin:24px 0 8px;color:var(--ink)}
+.stat p{font-size:14px;color:var(--ink-soft);line-height:1.6}
+.stat-tag{position:absolute;top:28px;right:28px;font-size:10px;letter-spacing:.1em;color:var(--gold-lt);opacity:.8;font-weight:600}
+
+/* ====== CAPABILITIES ====== */
+.caps{margin:0 0 60px}
+.caps-card{
+  border-radius:24px;padding:60px 52px;
+  background:linear-gradient(150deg,#0d1e0a 0%,#0b1a2e 100%);
+  border:1px solid rgba(245,158,11,.2);
+  box-shadow:0 2px 0 rgba(245,158,11,.18),0 0 60px rgba(245,158,11,.04) inset
+}
+.caps-in{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.caps-right h2{font-size:clamp(28px,3.4vw,46px);line-height:1.04;letter-spacing:-.03em;margin:14px 0 32px}
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.cap{padding:22px;border-radius:14px;background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.12);transition:.22s}
+.cap:hover{background:rgba(0,212,180,.07);border-color:rgba(0,212,180,.2);transform:translateY(-3px)}
+.cap-ico{width:48px;height:48px;border-radius:12px;display:block;margin-bottom:14px;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dim) 40%,var(--gold-lt) 75%,var(--gold) 100%);
+  box-shadow:0 6px 18px rgba(245,158,11,.22);position:relative}
+.cap-ico::after{content:"";position:absolute;inset:0;background-size:48px;background-position:center;background-repeat:no-repeat}
+.cap-ico[data-ico="0"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 20h16l-4-4M32 28H16l4 4'/%3E%3C/g%3E%3C/svg%3E")}
+.cap-ico[data-ico="1"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 31v-2a4 4 0 014-4h2a4 4 0 014 4v2M24 21a4 4 0 100-8 4 4 0 000 8z'/%3E%3C/g%3E%3C/svg%3E")}
+.cap-ico[data-ico="2"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='24' r='8'/%3E%3Cpath d='M24 20v4l3 2'/%3E%3C/g%3E%3C/svg%3E")}
+.cap-ico[data-ico="3"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 18l-4 6 4 6M28 18l4 6-4 6'/%3E%3C/g%3E%3C/svg%3E")}
+.cap h3{font-size:17px;font-weight:700;margin-bottom:7px}
+.cap p{font-size:13px;color:var(--ink-soft);line-height:1.55}
+.cv-frame{border-radius:16px;overflow:hidden;aspect-ratio:1;background:linear-gradient(135deg,rgba(0,212,180,.1),rgba(245,158,11,.12));border:1px solid rgba(245,158,11,.18);position:relative;display:grid;place-items:center}
+.cv-play{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dim) 50%,var(--gold) 100%);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;padding-left:5px;box-shadow:0 12px 36px rgba(245,158,11,.3);transition:.2s}
+.cv-play:hover{transform:scale(1.08)}
+.cv-cap{display:block;margin-top:12px;font-size:10px;letter-spacing:.14em;color:var(--muted);text-align:center}
+
+/* ====== TABS ====== */
+.aud{padding:60px 0}
+.tabs{border:1px solid rgba(255,255,255,.07);border-radius:20px;overflow:hidden;background:var(--surface)}
+.tab-bar{display:flex;border-bottom:1px solid rgba(255,255,255,.07)}
+.tab-btn{flex:1;height:66px;background:var(--surface2);border:none;border-right:1px solid rgba(255,255,255,.07);font-family:"Manrope",sans-serif;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:.15s;position:relative}
+.tab-btn:last-child{border-right:none}
+.tab-btn:hover{color:var(--ink);background:var(--surface)}
+.tab-btn.active{background:var(--surface);color:var(--ink)}
+.tab-btn.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 50%,var(--gold-lt) 80%,var(--gold) 100%)}
+.tab-pane{display:none;grid-template-columns:1fr 1fr;gap:52px;padding:44px;align-items:center}
+.tab-pane.active{display:grid;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.tab-img{width:100%;aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,rgba(0,212,180,.12),rgba(245,158,11,.1))}
+.tp-tag{font-size:11px;letter-spacing:.1em;color:var(--gold-lt);text-transform:uppercase;font-family:"JetBrains Mono",monospace}
+.tab-body h3{font-size:clamp(24px,2.8vw,38px);letter-spacing:-.025em;line-height:1.08;margin:12px 0 16px}
+.tab-body p{font-size:15px;color:var(--ink-soft);line-height:1.6;margin-bottom:26px}
+
+/* ====== TESTIMONIALS ====== */
+.quotes{padding:60px 0}
+.quotes-card{border-radius:24px;padding:60px 48px;background:linear-gradient(150deg,#0f1200,#0b1a2e);border:1px solid rgba(245,158,11,.18);box-shadow:0 2px 0 rgba(245,158,11,.15)}
+.q-track{display:flex;gap:22px;transition:transform .5s cubic-bezier(.4,.1,.2,1);overflow:hidden}
+.q-card{flex:0 0 calc((100% - 44px)/3);background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.12);border-left:2px solid var(--teal);border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:280px}
+.q-text{font-size:16px;line-height:1.55;font-weight:500;color:var(--ink)}
+.q-by{display:flex;align-items:center;gap:12px;margin-top:24px}
+.q-av{width:42px;height:42px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dim) 50%,var(--gold) 100%)}
+.q-by strong{display:block;font-size:14px;line-height:1.3}
+.q-by em{font-style:normal;font-size:12px;color:var(--ink-soft);line-height:1.3}
+.q-nav{display:flex;align-items:center;justify-content:space-between;margin-top:30px}
+.q-dots{display:flex;gap:7px}
+.q-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.12);transition:.2s;cursor:pointer}
+.q-dots i.active{background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 50%,var(--gold-lt) 80%,var(--gold) 100%);width:24px;border-radius:4px}
+.q-arrows{display:flex;gap:10px}
+.q-arrow{width:44px;height:44px;border:1px solid rgba(245,158,11,.18);border-radius:10px;background:rgba(245,158,11,.06);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:.15s}
+.q-arrow:hover{background:rgba(0,212,180,.1);border-color:rgba(0,212,180,.3)}
+
+/* ====== COMPARISON ====== */
+.compare{padding:80px 0}
+.ctable{border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;max-width:880px;margin:0 auto}
+.ct-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.07)}
+.ct-row:last-child{border-bottom:none}
+.ct-feat{padding:18px 22px;font-weight:600;font-size:15px;display:flex;align-items:center;color:var(--ink);background:var(--surface)}
+.ct-col{padding:18px 22px;text-align:center;border-left:1px solid rgba(255,255,255,.07);font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;background:var(--surface)}
+.ct-roma{background:rgba(245,158,11,.07)!important;color:var(--ink);font-weight:600}
+.ct-roma b{color:var(--gold-lt)}
+.ct-head{background:linear-gradient(135deg,#1a0f00,#060d1a)!important}
+.ct-head .ct-feat,.ct-head .ct-col{color:rgba(255,255,255,.8);font-weight:700;font-size:14px;background:transparent!important}
+.ct-head .ct-col{border-left-color:rgba(255,255,255,.08)}
+.ct-head .ct-roma{background:rgba(245,158,11,.15)!important}
+.ct-head .logo{height:20px;margin:0 auto;color:var(--gold-lt)}
+.ck{display:inline-flex;align-items:center;gap:7px;color:var(--teal);font-weight:600}
+.ck::before{content:"";width:17px;height:17px;border-radius:50%;flex:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath d='M4 8.5l3 3L13 6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),linear-gradient(135deg,%2300d4b4,%23f59e0b)}
+.x{color:var(--muted)}.x::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);margin-right:7px;vertical-align:middle}
+
+/* ====== FAQ ====== */
+.faq{padding:80px 0;background:var(--surface2)}
+.faq-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.faq-left h2{font-size:clamp(30px,3.8vw,48px);letter-spacing:-.025em;margin:14px 0 14px;line-height:1.04}
+.faq-left p{font-size:17px;color:var(--ink-soft);margin-bottom:24px;max-width:280px}
+.faq-list{display:flex;flex-direction:column;gap:12px}
+.ac{border:1px solid rgba(245,158,11,.14);border-radius:12px;background:rgba(245,158,11,.05);overflow:hidden}
+.ac summary{list-style:none;cursor:pointer;padding:20px 24px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ac summary::-webkit-details-marker{display:none}
+.ac-i{position:relative;width:16px;height:16px;flex:none}
+.ac-i::before,.ac-i::after{content:"";position:absolute;transition:.22s}
+.ac-i::before{left:0;top:7px;width:16px;height:2px;background:var(--gold)}
+.ac-i::after{left:7px;top:0;width:2px;height:16px;background:var(--gold)}
+.ac[open] .ac-i::after{transform:rotate(90deg);opacity:0}
+.ac p{padding:0 24px 22px;font-size:15px;color:var(--ink-soft);line-height:1.65}
+
+/* ====== CTA ====== */
+.cta{padding:60px 0 80px}
+.cta-card{border-radius:24px;padding:90px 40px;text-align:center;
+  background:linear-gradient(150deg,#1a1000,#0b0800,#0b1a2e);
+  border:1px solid rgba(245,158,11,.28);position:relative;overflow:hidden}
+.cta-card::before{content:"";position:absolute;left:50%;top:-200px;transform:translateX(-50%);width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,180,.22),rgba(0,212,180,.1) 35%,rgba(245,158,11,.1) 55%,transparent 70%);pointer-events:none}
+.cta-card>*{position:relative;z-index:1}
+.cta-card h2{font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.03em;margin-bottom:16px}
+.cta-card p{font-size:19px;color:var(--ink-soft);max-width:520px;margin:0 auto 30px}
+
+/* ====== FOOTER ====== */
+.foot{padding:60px 0 36px;background:#060d1a;border-top:1px solid rgba(245,158,11,.12);color:rgba(255,255,255,.8)}
+.foot-top{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;margin-bottom:40px}
+.foot-news p{font-size:15px;color:rgba(255,255,255,.45);margin:14px 0 16px}
+.news-form{display:flex;gap:10px;max-width:420px;margin-bottom:10px}
+.news-form input{flex:1;height:46px;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:0 14px;font-family:"Manrope",sans-serif;font-size:14px;background:rgba(255,255,255,.05);color:#fff}
+.news-form input:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.news-form input::placeholder{color:rgba(255,255,255,.25)}
+.foot-news small{font-size:11px;color:rgba(255,255,255,.25);line-height:1.5}
+.foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.foot-cols h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;color:rgba(255,255,255,.3)}
+.foot-cols a{display:block;font-size:14px;color:rgba(255,255,255,.45);padding:6px 0;transition:.13s}
+.foot-cols a:hover{color:var(--gold-lt)}
+.rule{height:1px;background:rgba(255,255,255,.07)}
+.foot-credits{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:13px;color:rgba(255,255,255,.28);flex-wrap:wrap;gap:12px}
+.fc-links{display:flex;gap:20px}.fc-links a:hover{color:var(--gold-lt)}
+
+/* Dividers */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,180,.6) 15%,rgba(0,212,180,.85) 40%,rgba(0,212,180,.6) 55%,rgba(245,158,11,.55) 75%,rgba(245,158,11,.3) 88%,transparent);margin:0}
+
+@media(max-width:880px){
+  .sec-head,.stats,.caps-in,.cap-grid,.tab-pane,.faq-in,.foot-top{grid-template-columns:1fr}
+  .q-card{flex:0 0 calc((100% - 22px)/2)}
+  .tab-btn{flex:1 0 33%;height:54px;font-size:13px}
+  .tab-bar{flex-wrap:wrap}
+  .bubble.left{left:-16px}.bubble.right{right:-16px}
+}
+@media(max-width:600px){.q-card{flex:0 0 100%}.hero{padding:100px 24px 0}.wrap{padding:0 24px}}</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-in">
+    <!-- Roma wordmark logo -->
+    <a class="brand" href="/" title="Roma">
+      <span class="brand-logo">
+        <svg viewBox="0 0 120 29" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Roma" role="img"><path d="M22.9901 22.1663H24.2533V28.1157H22.2461C17.4756 28.1157 14.0622 26.3779 11.9938 22.8982L9.11592 18.4985H6.76132V28.1157H0V3.8147e-06H13.3918C16.3882 3.8147e-06 18.8736 0.895488 20.8522 2.69054C22.8593 4.48151 23.8608 6.72635 23.8608 9.4128C23.8608 11.4777 23.2231 13.2973 21.9436 14.8716C20.6641 16.4213 18.9758 17.4803 16.8829 18.0487L18.4526 20.085C19.5277 21.4712 21.0402 22.1622 22.9901 22.1622V22.1663ZM6.7654 5.94945V12.9988H13.2651C14.3116 12.9988 15.1823 12.6717 15.8813 12.0216C16.5804 11.3428 16.9278 10.5005 16.9278 9.49458C16.9278 8.48869 16.5804 7.64637 15.8813 6.9676C15.1823 6.28883 14.3116 5.94945 13.2651 5.94945H6.7654Z"/><path d="M46.708 25.5069C44.4392 27.5718 41.59 28.6022 38.1603 28.6022C34.7306 28.6022 31.865 27.5718 29.5676 25.5069C27.2988 23.4133 26.1665 20.8209 26.1665 17.7256C26.1665 14.6302 27.2988 12.046 29.5676 9.98106C31.865 7.88751 34.7306 6.84483 38.1603 6.84483C41.59 6.84483 44.4433 7.8916 46.708 9.98106C49.0054 12.046 50.1541 14.6261 50.1541 17.7256C50.1541 20.825 49.0054 23.4174 46.708 25.5069ZM34.2318 21.3934C35.2783 22.3706 36.5865 22.8613 38.1562 22.8613C39.7259 22.8613 41.0218 22.3706 42.0397 21.3934C43.0862 20.4161 43.6094 19.1935 43.6094 17.7256C43.6094 16.2576 43.0862 15.035 42.0397 14.0578C41.0218 13.0805 39.7259 12.5898 38.1562 12.5898C36.5865 12.5898 35.2783 13.0805 34.2318 14.0578C33.214 15.035 32.7071 16.2576 32.7071 17.7256C32.7071 19.1935 33.214 20.4161 34.2318 21.3934Z"/><path d="M90.869 22.3706H91.3064V28.1156H89.52C84.9825 28.1156 82.7137 26.0793 82.7137 22.0026V16.3394C82.7137 15.2272 82.3662 14.3276 81.6672 13.6488C80.9682 12.9414 80.0402 12.5898 78.8752 12.5898C77.6243 12.5898 76.6064 12.9414 75.8216 13.6488C75.0653 14.3562 74.6892 15.2803 74.6892 16.4211V28.1156H68.3204V16.3394C68.3204 15.2272 67.9729 14.3276 67.2739 13.6488C66.5748 12.9414 65.6469 12.5898 64.4818 12.5898C63.231 12.5898 62.2131 12.9414 61.4282 13.6488C60.672 14.3562 60.2959 15.2803 60.2959 16.4211V28.1156H53.927V7.33136H60.2959V9.53122C61.9556 7.74026 64.0608 6.84069 66.6198 6.84069C69.8492 6.84069 72.1875 8.03466 73.6427 10.4267C75.3596 8.03466 77.8164 6.84069 81.0132 6.84069C83.425 6.84069 85.3749 7.54808 86.8588 8.95877C88.3427 10.3695 89.0826 12.234 89.0826 14.5402V20.6941C89.0826 21.8063 89.6794 22.3665 90.869 22.3665V22.3706Z"/><path d="M118.728 22.3707H119.165V28.1157H117.379C114.211 28.1157 112.146 27.1098 111.186 25.1021C109.354 27.4369 106.91 28.6064 103.856 28.6064C100.802 28.6064 98.2435 27.5759 96.1791 25.511C94.1434 23.4175 93.1255 20.8251 93.1255 17.7297C93.1255 14.6344 94.1434 12.0501 96.1791 9.98521C98.2435 7.89166 100.802 6.84898 103.856 6.84898C106.53 6.84898 108.77 7.77308 110.572 9.62129V7.33965H116.941V20.7065C116.941 21.8187 117.538 22.3789 118.728 22.3789V22.3707ZM105.119 22.8573C106.689 22.8573 107.985 22.3666 109.003 21.3893C110.049 20.4121 110.572 19.1895 110.572 17.7215C110.572 16.2536 110.049 15.031 109.003 14.0537C107.985 13.0765 106.689 12.5858 105.119 12.5858C103.55 12.5858 102.282 13.0765 101.236 14.0537C100.218 15.031 99.711 16.2536 99.711 17.7215C99.711 19.1895 100.222 20.4121 101.236 21.3893C102.282 22.3666 103.578 22.8573 105.119 22.8573Z"/></svg>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#">Products</a>
+      <button class="nav-sol">Solutions <svg width="11" height="7" viewBox="0 0 11 7" fill="none"><path d="M1 1l4.5 4L10 1" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <a href="#">Trust</a>
+      <a href="#">Resources</a>
+    </nav>
+
+    <div class="nav-right">
+      <a class="btn-nav-ghost" href="#">See how it works</a>
+      <a class="btn-nav-primary" href="#">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text rv">
+    <div class="hero-text-inner">
+      <div class="pill on-dark" style="margin-bottom:28px">The autonomous bank</div>
+      <h1 class="dis">Global banking at<br><span class="grad">internet speed</span></h1>
+      <p class="hero-sub">For the businesses and platforms where humans set the rules and agents run the operations.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#">Get in touch</a>
+        <a class="btn btn-ghost" href="#">See how it works</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Globe stage -->
+  <div class="globe-stage rv">
+    <!-- Settlement bubble -->
+    <div class="bubble left">
+      <span class="blabel">Settlement</span>
+      <strong>00:00:02</strong>
+      <em>instant · regulated rails</em>
+      <div class="bar-chart">
+        <span style="height:38%"></span>
+        <span style="height:55%"></span>
+        <span style="height:72%"></span>
+        <span style="height:100%"></span>
+        <span style="height:82%"></span>
+        <span style="height:64%"></span>
+      </div>
+    </div>
+
+    <!-- CSS gradient orb -->
+    <div class="orb-wrap">
+      <div class="orb-halo"></div>
+      <div class="orb-rings">
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+      </div>
+      <div class="orb"></div>
+      <div class="orb-dot"></div>
+      <div class="orb-dot-2"></div>
+    </div>
+
+    <!-- USDC bubble -->
+    <div class="bubble right">
+      <span class="blabel">USDC → AED</span>
+      <strong>1.24M</strong>
+      <em>cleared · 24×7</em>
+      <svg class="sparkline" width="140" height="24" viewBox="0 0 140 24">
+        <polyline points="0,20 20,16 40,18 60,10 80,12 100,6 120,8 140,2" fill="none" stroke="url(#sl)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="sl" x1="0" y1="0" x2="140" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#00d4b4"/><stop offset="100%" stop-color="#0099ff"/>
+        </linearGradient></defs>
+      </svg>
+    </div>
+
+    <!-- Bottom chips -->
+    <div class="hero-chips">
+      <span>10+ networks</span>
+      <span>90+ currencies</span>
+      <span>1 perimeter</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED -->
+<section class="trusted">
+  <div class="wrap trusted-in rv">
+    <span class="t-label">TRUSTED BY THE PLATFORMS<br>MOVING MONEY<br>GLOBALLY</span>
+    <div class="logo-strip">
+      <span class="inst-logo" style="font-size:20px;letter-spacing:.02em">Noon</span>
+      <span class="inst-logo" style="font-size:20px;letter-spacing:-.01em">Binance</span>
+      <span class="inst-logo" style="font-size:20px;letter-spacing:.01em">Ontop</span>
+      <span class="inst-logo" style="font-size:20px;letter-spacing:.04em">WIO</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STATS -->
+<section class="global">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="pill">Global by default</span>
+        <h2 class="dis">Every currency, every market, <span class="grad">every hour</span></h2>
+      </div>
+      <div class="sec-head-r rv">
+        <p>Roma reaches the markets, currencies, and hours legacy banking leaves behind.</p>
+        <div class="sh-actions">
+          <a class="btn btn-ghost" href="#">Explore coverage</a>
+          <a class="btn-link" href="#">See the rails <svg width="14" height="10" viewBox="0 0 16 12" fill="none"><path d="M10 1l5 5-5 5M15 6H1" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat dark rv">
+        <div class="stat-num dis">24×7</div>
+        <h3>Settle around the clock</h3>
+        <p>Instant settlement on regulated stablecoin rails, every hour of every day. No banking hours, no weekend pauses, continuous reconciliation.</p>
+        <span class="stat-tag">No. 01 · always on</span>
+      </div>
+      <div class="stat rv">
+        <div class="stat-num"><span data-count="90" data-suffix="+">0</span></div>
+        <h3>Supported currencies</h3>
+        <p>Accept and settle across 100+ banks and 25+ PSPs. Roma reaches LATAM, SEA, Africa, MENA, and India.</p>
+        <span class="stat-tag">No. 02 · reach</span>
+      </div>
+      <div class="stat rv">
+        <div class="stat-num dis">~0.00</div>
+        <h3>Minimal to zero fees</h3>
+        <p>Settlement at near-zero cost versus correspondent banking. No pre-funding to park, no FX burn to absorb, no geo restrictions.</p>
+        <span class="stat-tag">No. 03 · cost</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAPABILITIES -->
+<section class="caps">
+  <div class="wrap">
+    <div class="caps-card rv">
+      <div class="caps-in">
+        <div class="caps-right">
+          <span class="pill on-dark">Standard, not add-ons</span>
+          <h2 class="dis">Four things that come <span class="grad">with the bank</span></h2>
+          <div class="cap-grid">
+            <div class="cap"><span class="cap-ico" data-ico="0"></span><h3>Instant settlement</h3><p>Transactions clear in seconds on a shared layer. No correspondent delays, no message-passing.</p></div>
+            <div class="cap"><span class="cap-ico" data-ico="1"></span><h3>Instant onboarding</h3><p>Customers go live in real time. KYC, KYB, and AML run as standard.</p></div>
+            <div class="cap"><span class="cap-ico" data-ico="2"></span><h3>Real-time support</h3><p>Continuous reconciliation and live support. Nothing waits for month-end.</p></div>
+            <div class="cap"><span class="cap-ico" data-ico="3"></span><h3>Seamless integrations</h3><p>Accept, store, convert, and pay through one API. Webhooks, an SDK, and scoped credentials for agents.</p></div>
+          </div>
+          <div class="sh-actions">
+            <a class="btn btn-ghost" href="#">See how it works</a>
+            <a class="btn-link" href="#">Read the docs <svg width="14" height="10" viewBox="0 0 16 12" fill="none"><path d="M10 1l5 5-5 5M15 6H1" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <div class="cv-frame">
+            <button class="cv-play"><svg width="18" height="22" viewBox="0 0 18 22" fill="none"><path d="M17 11L1 21V1l16 10z" fill="currentColor"/></svg></button>
+          </div>
+          <span class="cv-cap mono">accept · store · convert · pay</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE TABS -->
+<section class="aud">
+  <div class="wrap">
+    <div class="center-head rv">
+      <span class="pill">Built for businesses</span>
+      <h2 class="dis">One bank, <span class="grad">every kind of platform</span></h2>
+      <p>Whatever you build, Roma fits underneath it.</p>
+    </div>
+    <div class="tabs rv">
+      <div class="tab-bar" id="tab-bar"></div>
+      <div id="tab-panes"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section class="quotes">
+  <div class="wrap">
+    <div class="quotes-card rv">
+      <div class="center-head" style="margin-bottom:36px">
+        <h2 class="dis">The platforms already running on <span class="grad">Roma</span></h2>
+        <p>Neobanks, exchanges, marketplaces, and desks, in their own words.</p>
+      </div>
+      <div class="q-track" id="q-track">
+        <div class="q-card"><p class="q-text">"Our users move between fiat and stablecoins without thinking about it. The regulated on-ramps and off-ramps mean compliance is handled, and we ship features instead of chasing licenses."</p><div class="q-by"><span class="q-av"></span><div><strong>Head of Product</strong><em>A crypto exchange</em></div></div></div>
+        <div class="q-card"><p class="q-text">"Settlement that clears in seconds changed how we run payouts. We stopped pre-funding accounts across regions and freed up working capital overnight."</p><div class="q-by"><span class="q-av"></span><div><strong>VP Operations</strong><em>A global marketplace</em></div></div></div>
+        <div class="q-card"><p class="q-text">"One regulated perimeter across four jurisdictions meant our compliance story got shorter and stronger. The regulator conversations are easier now."</p><div class="q-by"><span class="q-av"></span><div><strong>Chief Compliance Officer</strong><em>A neobank</em></div></div></div>
+        <div class="q-card"><p class="q-text">"We deploy capital across corridors at any hour with no banking-hours friction. Real-time settlement on regulated rails is exactly the primitive we needed."</p><div class="q-by"><span class="q-av"></span><div><strong>Managing Director</strong><em>An institutional desk</em></div></div></div>
+      </div>
+      <div class="q-nav">
+        <div class="q-dots" id="q-dots"><i class="active"></i><i></i><i></i><i></i></div>
+        <div class="q-arrows">
+          <button class="q-arrow" data-dir="-1"><svg width="16" height="12" viewBox="0 0 18 14" fill="none"><path d="M8 1L2 7l6 6M2 7h15" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <button class="q-arrow" data-dir="1"><svg width="16" height="12" viewBox="0 0 18 14" fill="none"><path d="M10 1l6 6-6 6M16 7H1" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="compare">
+  <div class="wrap">
+    <div class="center-head rv" style="margin-bottom:40px">
+      <span class="pill">Roma vs legacy banking</span>
+      <h2 class="dis">The difference is <span class="grad">structural</span></h2>
+      <p>Same money movement. A completely different system underneath.</p>
+    </div>
+    <div class="ctable rv" id="ctable"></div>
+    <div class="sh-actions rv" style="justify-content:center;margin-top:32px">
+      <a class="btn btn-ghost" href="#">Compare in full</a>
+      <a class="btn-link" href="#">Talk to us <svg width="14" height="10" viewBox="0 0 16 12" fill="none"><path d="M10 1l5 5-5 5M15 6H1" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS 2 (after comparison) -->
+<section class="quotes">
+  <div class="wrap">
+    <div class="quotes-card rv">
+      <div class="center-head" style="margin-bottom:36px">
+        <h2 class="dis">Why teams choose <span class="grad">Roma</span></h2>
+        <p>The infrastructure choice that changes everything downstream.</p>
+      </div>
+      <div class="q-track" id="q-track-2">
+        <div class="q-card"><p class="q-text">"Our users move between fiat and stablecoins without thinking about it. The regulated on-ramps and off-ramps mean compliance is handled, and we ship features instead of chasing licenses."</p><div class="q-by"><span class="q-av"></span><div><strong>Head of Product</strong><em>A crypto exchange</em></div></div></div>
+        <div class="q-card"><p class="q-text">"Settlement that clears in seconds changed how we run payouts. We stopped pre-funding accounts across regions and freed up working capital overnight."</p><div class="q-by"><span class="q-av"></span><div><strong>VP Operations</strong><em>A global marketplace</em></div></div></div>
+        <div class="q-card"><p class="q-text">"One regulated perimeter across four jurisdictions meant our compliance story got shorter and stronger. The regulator conversations are easier now."</p><div class="q-by"><span class="q-av"></span><div><strong>Chief Compliance Officer</strong><em>A neobank</em></div></div></div>
+        <div class="q-card"><p class="q-text">"We deploy capital across corridors at any hour with no banking-hours friction. Real-time settlement on regulated rails is exactly the primitive we needed."</p><div class="q-by"><span class="q-av"></span><div><strong>Managing Director</strong><em>An institutional desk</em></div></div></div>
+      </div>
+      <div class="q-nav">
+        <div class="q-dots" id="q-dots-2"><i class="active"></i><i></i><i></i><i></i></div>
+        <div class="q-arrows">
+          <button class="q-arrow" data-track="q-track-2" data-dots="q-dots-2" data-dir="-1"><svg width="16" height="12" viewBox="0 0 18 14" fill="none"><path d="M8 1L2 7l6 6M2 7h15" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <button class="q-arrow" data-track="q-track-2" data-dots="q-dots-2" data-dir="1"><svg width="16" height="12" viewBox="0 0 18 14" fill="none"><path d="M10 1l6 6-6 6M16 7H1" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap faq-in">
+    <div class="faq-left rv">
+      <span class="pill">FAQs</span>
+      <h2 class="dis">Common questions</h2>
+      <p>How Roma works, what it covers, and how platforms integrate.</p>
+      <a class="btn btn-primary" href="#" style="margin-top:8px">Talk to us</a>
+    </div>
+    <div class="faq-list rv" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-card rv">
+      <span class="pill on-dark">Go live in days</span>
+      <h2 class="dis" style="margin-top:16px">Start moving money <span class="grad">on Roma</span></h2>
+      <p>Embed instant settlement, global reach, and compliance through one API. Go live in days.</p>
+      <div class="sh-actions" style="justify-content:center">
+        <a class="btn btn-primary" href="#">Get started</a>
+        <a class="btn btn-ghost" href="#">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-news">
+        <div style="margin-bottom:4px">
+          <span class="brand-logo" style="height:18px;display:inline-block;line-height:0;color:var(--teal)">
+            <svg viewBox="0 0 120 29" fill="currentColor" style="height:18px;width:auto;display:block"><path d="M22.9901 22.1663H24.2533V28.1157H22.2461C17.4756 28.1157 14.0622 26.3779 11.9938 22.8982L9.11592 18.4985H6.76132V28.1157H0V3.8147e-06H13.3918C16.3882 3.8147e-06 18.8736 0.895488 20.8522 2.69054C22.8593 4.48151 23.8608 6.72635 23.8608 9.4128C23.8608 11.4777 23.2231 13.2973 21.9436 14.8716C20.6641 16.4213 18.9758 17.4803 16.8829 18.0487L18.4526 20.085C19.5277 21.4712 21.0402 22.1622 22.9901 22.1622V22.1663ZM6.7654 5.94945V12.9988H13.2651C14.3116 12.9988 15.1823 12.6717 15.8813 12.0216C16.5804 11.3428 16.9278 10.5005 16.9278 9.49458C16.9278 8.48869 16.5804 7.64637 15.8813 6.9676C15.1823 6.28883 14.3116 5.94945 13.2651 5.94945H6.7654Z"/><path d="M46.708 25.5069C44.4392 27.5718 41.59 28.6022 38.1603 28.6022C34.7306 28.6022 31.865 27.5718 29.5676 25.5069C27.2988 23.4133 26.1665 20.8209 26.1665 17.7256C26.1665 14.6302 27.2988 12.046 29.5676 9.98106C31.865 7.88751 34.7306 6.84483 38.1603 6.84483C41.59 6.84483 44.4433 7.8916 46.708 9.98106C49.0054 12.046 50.1541 14.6261 50.1541 17.7256C50.1541 20.825 49.0054 23.4174 46.708 25.5069ZM34.2318 21.3934C35.2783 22.3706 36.5865 22.8613 38.1562 22.8613C39.7259 22.8613 41.0218 22.3706 42.0397 21.3934C43.0862 20.4161 43.6094 19.1935 43.6094 17.7256C43.6094 16.2576 43.0862 15.035 42.0397 14.0578C41.0218 13.0805 39.7259 12.5898 38.1562 12.5898C36.5865 12.5898 35.2783 13.0805 34.2318 14.0578C33.214 15.035 32.7071 16.2576 32.7071 17.7256C32.7071 19.1935 33.214 20.4161 34.2318 21.3934Z"/><path d="M90.869 22.3706H91.3064V28.1156H89.52C84.9825 28.1156 82.7137 26.0793 82.7137 22.0026V16.3394C82.7137 15.2272 82.3662 14.3276 81.6672 13.6488C80.9682 12.9414 80.0402 12.5898 78.8752 12.5898C77.6243 12.5898 76.6064 12.9414 75.8216 13.6488C75.0653 14.3562 74.6892 15.2803 74.6892 16.4211V28.1156H68.3204V16.3394C68.3204 15.2272 67.9729 14.3276 67.2739 13.6488C66.5748 12.9414 65.6469 12.5898 64.4818 12.5898C63.231 12.5898 62.2131 12.9414 61.4282 13.6488C60.672 14.3562 60.2959 15.2803 60.2959 16.4211V28.1156H53.927V7.33136H60.2959V9.53122C61.9556 7.74026 64.0608 6.84069 66.6198 6.84069C69.8492 6.84069 72.1875 8.03466 73.6427 10.4267C75.3596 8.03466 77.8164 6.84069 81.0132 6.84069C83.425 6.84069 85.3749 7.54808 86.8588 8.95877C88.3427 10.3695 89.0826 12.234 89.0826 14.5402V20.6941C89.0826 21.8063 89.6794 22.3665 90.869 22.3665V22.3706Z"/><path d="M118.728 22.3707H119.165V28.1157H117.379C114.211 28.1157 112.146 27.1098 111.186 25.1021C109.354 27.4369 106.91 28.6064 103.856 28.6064C100.802 28.6064 98.2435 27.5759 96.1791 25.511C94.1434 23.4175 93.1255 20.8251 93.1255 17.7297C93.1255 14.6344 94.1434 12.0501 96.1791 9.98521C98.2435 7.89166 100.802 6.84898 103.856 6.84898C106.53 6.84898 108.77 7.77308 110.572 9.62129V7.33965H116.941V20.7065C116.941 21.8187 117.538 22.3789 118.728 22.3789V22.3707ZM105.119 22.8573C106.689 22.8573 107.985 22.3666 109.003 21.3893C110.049 20.4121 110.572 19.1895 110.572 17.7215C110.572 16.2536 110.049 15.031 109.003 14.0537C107.985 13.0765 106.689 12.5858 105.119 12.5858C103.55 12.5858 102.282 13.0765 101.236 14.0537C100.218 15.031 99.711 16.2536 99.711 17.7215C99.711 19.1895 100.222 20.4121 101.236 21.3893C102.282 22.3666 103.578 22.8573 105.119 22.8573Z"/></svg>
+          </span>
+        </div>
+        <p>Stay close to what we're building.</p>
+        <form class="news-form" onsubmit="return false">
+          <input type="email" placeholder="Enter your email">
+          <button class="btn btn-primary" style="height:46px;border-radius:10px">Subscribe</button>
+        </form>
+        <small>By subscribing you agree to our Privacy Policy and consent to receive updates from Roma.</small>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Product</h4><a href="#">Stablecoin rails</a><a href="#">Global coverage</a><a href="#">Compliance</a><a href="#">API docs</a></div>
+        <div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Newsroom</a><a href="#">Contact</a></div>
+        <div><h4>Follow us</h4><a href="#">Instagram</a><a href="#">X</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <div class="foot-credits">
+      <span>© 2026 Roma. All rights reserved.</span>
+      <div class="fc-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===================== PAGE JS ===================== */
+var LOGO = '<svg viewBox="0 0 120 29" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22.9901 22.1663H24.2533V28.1157H22.2461C17.4756 28.1157 14.0622 26.3779 11.9938 22.8982L9.11592 18.4985H6.76132V28.1157H0V3.8147e-06H13.3918C16.3882 3.8147e-06 18.8736 0.895488 20.8522 2.69054C22.8593 4.48151 23.8608 6.72635 23.8608 9.4128C23.8608 11.4777 23.2231 13.2973 21.9436 14.8716C20.6641 16.4213 18.9758 17.4803 16.8829 18.0487L18.4526 20.085C19.5277 21.4712 21.0402 22.1622 22.9901 22.1622V22.1663ZM6.7654 5.94945V12.9988H13.2651C14.3116 12.9988 15.1823 12.6717 15.8813 12.0216C16.5804 11.3428 16.9278 10.5005 16.9278 9.49458C16.9278 8.48869 16.5804 7.64637 15.8813 6.9676C15.1823 6.28883 14.3116 5.94945 13.2651 5.94945H6.7654Z"/><path d="M46.708 25.5069C44.4392 27.5718 41.59 28.6022 38.1603 28.6022C34.7306 28.6022 31.865 27.5718 29.5676 25.5069C27.2988 23.4133 26.1665 20.8209 26.1665 17.7256C26.1665 14.6302 27.2988 12.046 29.5676 9.98106C31.865 7.88751 34.7306 6.84483 38.1603 6.84483C41.59 6.84483 44.4433 7.8916 46.708 9.98106C49.0054 12.046 50.1541 14.6261 50.1541 17.7256C50.1541 20.825 49.0054 23.4174 46.708 25.5069ZM34.2318 21.3934C35.2783 22.3706 36.5865 22.8613 38.1562 22.8613C39.7259 22.8613 41.0218 22.3706 42.0397 21.3934C43.0862 20.4161 43.6094 19.1935 43.6094 17.7256C43.6094 16.2576 43.0862 15.035 42.0397 14.0578C41.0218 13.0805 39.7259 12.5898 38.1562 12.5898C36.5865 12.5898 35.2783 13.0805 34.2318 14.0578C33.214 15.035 32.7071 16.2576 32.7071 17.7256C32.7071 19.1935 33.214 20.4161 34.2318 21.3934Z"/><path d="M90.869 22.3706H91.3064V28.1156H89.52C84.9825 28.1156 82.7137 26.0793 82.7137 22.0026V16.3394C82.7137 15.2272 82.3662 14.3276 81.6672 13.6488C80.9682 12.9414 80.0402 12.5898 78.8752 12.5898C77.6243 12.5898 76.6064 12.9414 75.8216 13.6488C75.0653 14.3562 74.6892 15.2803 74.6892 16.4211V28.1156H68.3204V16.3394C68.3204 15.2272 67.9729 14.3276 67.2739 13.6488C66.5748 12.9414 65.6469 12.5898 64.4818 12.5898C63.231 12.5898 62.2131 12.9414 61.4282 13.6488C60.672 14.3562 60.2959 15.2803 60.2959 16.4211V28.1156H53.927V7.33136H60.2959V9.53122C61.9556 7.74026 64.0608 6.84069 66.6198 6.84069C69.8492 6.84069 72.1875 8.03466 73.6427 10.4267C75.3596 8.03466 77.8164 6.84069 81.0132 6.84069C83.425 6.84069 85.3749 7.54808 86.8588 8.95877C88.3427 10.3695 89.0826 12.234 89.0826 14.5402V20.6941C89.0826 21.8063 89.6794 22.3665 90.869 22.3665V22.3706Z"/><path d="M118.728 22.3707H119.165V28.1157H117.379C114.211 28.1157 112.146 27.1098 111.186 25.1021C109.354 27.4369 106.91 28.6064 103.856 28.6064C100.802 28.6064 98.2435 27.5759 96.1791 25.511C94.1434 23.4175 93.1255 20.8251 93.1255 17.7297C93.1255 14.6344 94.1434 12.0501 96.1791 9.98521C98.2435 7.89166 100.802 6.84898 103.856 6.84898C106.53 6.84898 108.77 7.77308 110.572 9.62129V7.33965H116.941V20.7065C116.941 21.8187 117.538 22.3789 118.728 22.3789V22.3707ZM105.119 22.8573C106.689 22.8573 107.985 22.3666 109.003 21.3893C110.049 20.4121 110.572 19.1895 110.572 17.7215C110.572 16.2536 110.049 15.031 109.003 14.0537C107.985 13.0765 106.689 12.5858 105.119 12.5858C103.55 12.5858 102.282 13.0765 101.236 14.0537C100.218 15.031 99.711 16.2536 99.711 17.7215C99.711 19.1895 100.222 20.4121 101.236 21.3893C102.282 22.3666 103.578 22.8573 105.119 22.8573Z"/></svg>';
+
+var TABS = [
+  {tab:"Neobanks",tag:"Neobanks and wallet apps",title:"Issue dollar accounts your users trust",body:"Give your users virtual dollar accounts, storage, and interoperability. Roma bridges fiat and stablecoins through regulated on-ramps and off-ramps, so you skip building custody and compliance."},
+  {tab:"Exchanges",tag:"Crypto exchanges and brokerages",title:"Bridge fiat and stablecoins in real time",body:"Real-time onboarding and conversion with regulated on-ramps and off-ramps. Custody and settlement handled, so you ship trading features instead of chasing licenses."},
+  {tab:"Payroll",tag:"Payroll, EOR, and marketplaces",title:"Pay anyone, anywhere, in seconds",body:"Pay workers and sellers in their currency or in stablecoins. Accept globally, settle to recipients in seconds, with no pre-funding and no weekend pauses."},
+  {tab:"Supply Chain",tag:"B2B and supply chain platforms",title:"Settle suppliers across borders",body:"Cross-border supplier settlement on one regulated perimeter. Move money between businesses without fragmented integrations or compliance gaps."},
+  {tab:"Institutions",tag:"Institutional desks",title:"Deploy capital at scale, any hour",body:"Regulated custody and real-time settlement. No pre-funding to park and no restrictions from market hours, so capital keeps moving around the clock."},
+  {tab:"Agents",tag:"Agentic platforms",title:"Plug an agent into the rules you set",body:"Run financial operations inside the rules you define. Agents work with scoped credentials and triggered payments, with audit-grade trails on every action."}
+];
+
+var COMPARE_ROWS = [
+  {feature:"Settlement speed",legacy:"Banking hours only",roma:"24×7 · instant",check:false},
+  {feature:"Currency coverage",legacy:"Limited",roma:"90+",check:false},
+  {feature:"Pre-funding",legacy:"Required",roma:"None",check:true},
+  {feature:"FX burn",legacy:"To absorb",roma:"None to face",check:true},
+  {feature:"Accept, store, convert, pay",legacy:"Many vendors",roma:"One API",check:true},
+  {feature:"Reconciliation",legacy:"Month-end",roma:"Continuous",check:true},
+  {feature:"Agent operations",legacy:"Not built for it",roma:"SDK · scoped credentials",check:true}
+];
+
+var FAQ_ITEMS = [
+  {q:"How fast does settlement happen?",a:"Settlement is instant. Roma moves money on regulated stablecoin rails, so transactions clear in seconds on a shared layer rather than passing messages between correspondent banks. It runs 24×7, with no banking hours and no weekend pauses."},
+  {q:"Is Roma regulated?",a:"Yes. Roma is a regulated entity, not a wrapper around someone else's license. It operates across a UAE, US, EU, and Singapore perimeter, holds SOC 2 Type II and ISO/IEC 27001:2022, and handles KYC, KYB, AML screening, sanctions, and Travel Rule compliance as standard."},
+  {q:"Which currencies and markets does Roma support?",a:"Roma covers 90+ currencies for fiat payments, connecting 100+ banks, 25+ PSPs, and 10+ blockchain networks. Coverage spans LATAM, SEA, Africa, MENA, and India, with no pre-funding required and no restrictions on which markets you operate in."},
+  {q:"How do platforms integrate Roma?",a:"Platforms connect through one API, with webhooks, an SDK, and scoped credentials. Roma supports accept, store, convert, and pay as first-class operations, plus an agent SDK and triggered payments, so teams integrate banking instead of building it."}
+];
+
+(function(){
+  // Build tabs
+  var tb = document.getElementById('tab-bar'), tp = document.getElementById('tab-panes');
+  TABS.forEach(function(t,i){
+    var b=document.createElement('button'); b.className='tab-btn'+(i===0?' active':''); b.setAttribute('data-tab',i); b.textContent=t.tab; tb.appendChild(b);
+    var p=document.createElement('div'); p.className='tab-pane'+(i===0?' active':''); p.setAttribute('data-pane',i);
+    p.innerHTML='<div class="tab-body"><span class="tp-tag">'+t.tag+'</span><h3 class="dis">'+t.title+'</h3><p>'+t.body+'</p><div class="sh-actions"><a class="btn btn-ghost" href="#">Explore</a><a class="btn-link" href="#">Talk to us <svg width="13" height="10" viewBox="0 0 16 12" fill="none"><path d="M10 1l5 5-5 5M15 6H1" stroke="currentColor" stroke-width="1.6"/></svg></a></div></div><div class="tab-img"></div>';
+    tp.appendChild(p);
+  });
+
+  // Comparison table
+  var ct = document.getElementById('ctable');
+  var html='<div class="ct-row ct-head"><div class="ct-feat">Capability</div><div class="ct-col">Legacy banking</div><div class="ct-col ct-roma"><span class="logo"></span></div></div>';
+  COMPARE_ROWS.forEach(function(r){html+='<div class="ct-row"><div class="ct-feat">'+r.feature+'</div><div class="ct-col"><span class="x">'+r.legacy+'</span></div><div class="ct-col ct-roma">'+(r.check?'<span class="ck">'+r.roma+'</span>':'<b>'+r.roma+'</b>')+'</div></div>';});
+  ct.innerHTML=html; ct.querySelector('.logo').innerHTML=LOGO;
+
+  // FAQ
+  var fl=document.getElementById('faq-list');
+  FAQ_ITEMS.forEach(function(f,i){var dt=document.createElement('details');dt.className='ac';if(i===0)dt.open=true;dt.innerHTML='<summary>'+f.q+'<span class="ac-i"></span></summary><p>'+f.a+'</p>';fl.appendChild(dt);});
+  fl.addEventListener('toggle',function(e){if(e.target.open)fl.querySelectorAll('.ac').forEach(function(o){if(o!==e.target)o.open=false;});},true);
+
+  // Scroll reveal
+  function reveal(){var vh=window.innerHeight;document.querySelectorAll('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.92&&r.bottom>0)el.classList.add('in');});}
+  ['scroll','resize','load'].forEach(function(ev){window.addEventListener(ev,reveal,{passive:true});});
+  reveal(); requestAnimationFrame(reveal); setTimeout(reveal,300); setTimeout(reveal,800);
+
+  // Counter
+  function runCount(el){var t=parseFloat(el.getAttribute('data-count')),s=el.getAttribute('data-suffix')||'',d=1400,t0=null;
+    function step(n){if(!t0)t0=n;var p=Math.min((n-t0)/d,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+  var counted=false;
+  function cc(){if(counted)return;var s=document.querySelector('.global');if(s&&s.getBoundingClientRect().top<window.innerHeight*.75){counted=true;document.querySelectorAll('[data-count]').forEach(runCount);}}
+  ['scroll','load'].forEach(function(e){window.addEventListener(e,cc,{passive:true});});setTimeout(cc,400);
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.addEventListener('click',function(){var i=b.getAttribute('data-tab');document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.toggle('active',x===b);});document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.toggle('active',p.getAttribute('data-pane')===i);});});});
+
+  // Carousels
+  function initCarousel(trackId,dotsId){
+    var track=document.getElementById(trackId); if(!track)return;
+    var idx=0;
+    function per(){return window.innerWidth<=600?1:(window.innerWidth<=880?2:3);}
+    function mx(){return Math.max(0,track.children.length-per());}
+    function go(){idx=Math.max(0,Math.min(idx,mx()));var w=track.children[0].getBoundingClientRect().width+22;track.style.transform='translateX('+(-idx*w)+'px)';var dots=document.getElementById(dotsId);if(dots)dots.querySelectorAll('i').forEach(function(d,i){d.classList.toggle('active',i===idx);});}
+    track.closest('section').querySelectorAll('.q-arrow').forEach(function(a){if(a.getAttribute('data-track')===trackId||!a.getAttribute('data-track')){a.addEventListener('click',function(){idx+=parseInt(a.getAttribute('data-dir'),10);if(idx<0)idx=mx();if(idx>mx())idx=0;go();});}});
+    var dots=document.getElementById(dotsId);if(dots)dots.querySelectorAll('i').forEach(function(d,i){d.addEventListener('click',function(){idx=i;go();});});
+    window.addEventListener('resize',go); go();
+  }
+  initCarousel('q-track','q-dots');
+  initCarousel('q-track-2','q-dots-2');
+})();
+</script>
+</body>
+</html>
